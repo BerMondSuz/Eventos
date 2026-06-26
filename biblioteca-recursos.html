@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca de Recursos - VMI Medica</title>
+<style>
+    /* ═══════════════════════════════════════
+       DESIGN TOKENS
+    ═══════════════════════════════════════ */
+    :root {
+      --gold:        #c9a84c;
+      --gold-light:  #e2c97e;
+      --gold-dim:    #8a6e2e;
+      --dark-1:      #111111;
+      --dark-2:      #1a1a1a;
+      --dark-3:      #222222;
+      --dark-4:      #2c2c2c;
+      --dark-5:      #383838;
+      --text-primary: #f0f0f0;
+      --text-muted:   #888;
+      --text-sub:     #aaa;
+      --page-bg:      #f5f5f5;
+      --card-bg:      #ffffff;
+      --border:       #e0e0e0;
+      --warn-bg:      #fefae8;
+      --warn-border:  #ede8b0;
+      --warn-text:    #7a6b18;
+      --sidebar-w:    158px;
+    }
+
+    /* ═══════════════════════════════════════
+       GLOBAL
+    ═══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: "Segoe UI", system-ui, Arial, sans-serif;
+      font-size: 13px;
+      background: var(--page-bg);
+      color: #222;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ═══════════════════════════════════════
+       APP HEADER
+    ═══════════════════════════════════════ */
+    .app-header {
+      background: var(--dark-1);
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    /* — Logo VMI Médica em SVG inline — */
+    .header-brand { display: flex; align-items: center; gap: 4px; }
+
+    .header-divider {
+      width: 1px; height: 24px;
+      background: #444;
+      margin: 0 14px;
+    }
+
+    /* ═══════════════════════════════════════
+       LAYOUT SHELL
+    ═══════════════════════════════════════ */
+    .shell {
+      display: flex;
+      min-height: calc(100vh - 52px - 32px - 28px); /* minus header/banner/browser */
+    }
+
+    /* ═══════════════════════════════════════
+       SIDEBAR
+    ═══════════════════════════════════════ */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--dark-2);
+      flex-shrink: 0;
+      padding: 8px 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      align-self: flex-start;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      color: #b0b0b0;
+      font-size: 12px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background .15s, color .15s;
+    }
+    .nav-item:hover {
+      background: var(--dark-4);
+      color: #fff;
+    }
+    .nav-item.active {
+      background: var(--dark-1);
+      color: #fff;
+      border-left-color: var(--gold);
+    }
+    .nav-item .ni-icon {
+      width: 16px; text-align: center;
+      font-size: 13px; opacity: .8; flex-shrink: 0;
+    }
+    .nav-item .ni-label { line-height: 1.2; }
+
+    /* ═══════════════════════════════════════
+       MAIN CONTENT
+    ═══════════════════════════════════════ */
+    .main {
+      flex: 1;
+      background: #e8e8e8;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ───────────────────────────────────
+       CONTAINER 1 — Boas-vindas
+    ─────────────────────────────────── */
+    .welcome {
+      background: #fff;
+      border-bottom: 3px solid var(--gold);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      position: relative;
+      z-index: 10;
+    }
+    .welcome-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #6a7484;
+      color: #fff; font-size: 14px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .welcome h1 { font-size: 20px; font-weight: 600; color: #1a1a1a; }
+    .welcome .sub {
+      margin-top: 3px;
+      font-size: 12px; color: #888;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .welcome .sub::before { content: ""; }
+
+    /* Inner padding — centralizado com max-width como no original */
+    .inner {
+      padding: 22px 40px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ───────────────────────────────────
+       CONTAINER 2 — Banner + Conteúdo
+    ─────────────────────────────────── */
+    .page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #f0f0f0;
+      margin: 16px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+      border: 1px solid #ddd;
+    }
+
+    /* ═══════════════════════════════════════
+       HERO BANNER
+    ═══════════════════════════════════════ */
+    .hero {
+      overflow: hidden;
+      position: relative;
+      background: var(--dark-1);
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Status ribbon */
+    .hero-ribbon {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 2;
+      background: rgba(0,0,0,.55);
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 20px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      color: #999;
+    }
+    .hero-ribbon .status-dot {
+      display: inline-block;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #3dcc6e;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .hero-ribbon .right { color: var(--gold); }
+
+    /* Hero body — left brand + right placeholder for equipment photo */
+    .hero-body {
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* Left dark panel with branding */
+    .hero-brand {
+      width: 300px;
+      flex-shrink: 0;
+      background: linear-gradient(130deg, #0a0a0a 60%, #1c1611 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 42px 28px 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-brand::after {
+      content: '';
+      position: absolute;
+      right: -1px; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold-dim), transparent);
+    }
+    .hero-brand-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-divider-v {
+      width: 1px; height: 56px;
+      background: linear-gradient(to bottom, transparent, #888, transparent);
+      margin: 0 14px;
+    }
+    .hero-product-name {
+      font-size: 30px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+    .hero-medica-sub {
+      margin-top: 16px;
+      font-size: 8px;
+      letter-spacing: 8px;
+      color: #666;
+    }
+
+    /* Right: placeholder for photo */
+    .hero-photo {
+      flex: 1;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a2318 50%, #1a1a1a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Decorative concentric arcs (like in the original banner) */
+    .hero-photo::before {
+      content: '';
+      position: absolute;
+      left: -60px; top: 50%;
+      transform: translateY(-50%);
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,.12);
+      box-shadow:
+        0 0 0 50px rgba(201,168,76,.06),
+        0 0 0 100px rgba(201,168,76,.04),
+        0 0 0 150px rgba(201,168,76,.02);
+    }
+    .hero-photo-placeholder {
+      color: #3a3a3a;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    /* Gold corner accent (top-right) */
+    .hero-corner {
+      position: absolute;
+      top: 0; right: 0;
+      width: 80px; height: 100%;
+      background: linear-gradient(to left, rgba(201,168,76,.25), transparent);
+      pointer-events: none;
+    }
+
+    /* ═══════════════════════════════════════
+       SECTION TITLE
+    ═══════════════════════════════════════ */
+    .section-header {
+      margin-top: 28px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: #666;
+      text-transform: uppercase;
+    }
+    .section-link {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .section-link:hover { text-decoration: underline; }
+
+    /* ═══════════════════════════════════════
+       RESOURCE CARDS
+    ═══════════════════════════════════════ */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .res-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 18px 20px;
+      transition: box-shadow .2s;
+    }
+    .res-card:hover { box-shadow: 0 3px 12px rgba(0,0,0,.08); }
+    .res-card h3 {
+      font-size: 13px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px;
+    }
+    .res-card p {
+      font-size: 11px; color: #888; line-height: 1.6; margin-bottom: 16px;
+    }
+    .res-cta {
+      display: inline-flex; align-items: center; gap: 4px;
+      color: var(--gold); font-size: 11px; font-weight: 600;
+      cursor: pointer;
+    }
+    .res-cta::after { content: ' →'; }
+    .res-cta:hover { color: var(--gold-light); }
+
+    /* ═══════════════════════════════════════
+       EVENT CARDS
+    ═══════════════════════════════════════ */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .event-card {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      min-height: 132px;
+      display: flex;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,.10);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .event-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0,0,0,.16);
+    }
+
+    /* Painel de texto (esquerda) */
+    .event-text {
+      width: 44%;
+      flex-shrink: 0;
+      padding: 16px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+    .event-text .join { font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+    .event-text .event-meta { margin-top: auto; padding-top: 12px; }
+    .event-text .location { font-size: 12px; font-weight: 700; line-height: 1.3; }
+    .event-text .dates { font-size: 11px; opacity: .82; margin-top: 2px; }
+
+    /* Foto (direita) com corte diagonal */
+    .event-img {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 62%;
+      background-size: cover;
+      background-position: center;
+      background-color: #1e1e1e;
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    /* Variantes de cor do painel */
+    .ev-gold  { background: var(--gold); color: #1a1a1a; }
+    .ev-dark  { background: #1e1e1e; color: #f0f0f0; }
+
+    /* ═══════════════════════════════════════
+       ASSET LIBRARY PAGE
+    ═══════════════════════════════════════ */
+    #pg-asset-library { flex: 1; overflow: hidden; }
+
+    .al-wrap {
+      display: flex;
+      height: 100%;
+      background: #f5f5f5;
+    }
+
+    /* ── Sidebar esquerda ── */
+    .al-sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      background: #fff;
+      border-right: 1px solid #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .al-back {
+      padding: 12px 16px;
+      font-size: 12px;
+      color: #888;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+    }
+    .al-back:hover { color: var(--gold); }
+    .al-title {
+      padding: 14px 16px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      color: #111;
+    }
+    .al-tabs {
+      display: flex;
+      border-bottom: 2px solid #eee;
+      margin: 0 16px;
+    }
+    .al-tab {
+      flex: 1;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      padding: 8px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #999;
+      cursor: pointer;
+      letter-spacing: .4px;
+    }
+    .al-tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+    .al-tab-panel { padding: 8px 0; }
+    .al-coll-item {
+      padding: 8px 16px;
+      font-size: 12px;
+      color: #555;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-left: 3px solid transparent;
+    }
+    .al-coll-item:hover { background: #f9f9f9; color: #111; }
+    .al-coll-item.active {
+      color: var(--gold);
+      font-weight: 600;
+      border-left-color: var(--gold);
+      background: #fdf9f0;
+    }
+    .al-arrow { font-size: 9px; color: #aaa; }
+    .al-coll-sub {
+      padding: 5px 0 0 28px;
+      font-size: 11px;
+      color: #888;
+    }
+
+    /* ── Corpo principal ── */
+    .al-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #f5f5f5;
+    }
+
+    /* Search */
+    .al-search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .al-search-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 6px 10px;
+      background: #fafafa;
+    }
+    .al-search-icon { color: #aaa; font-size: 14px; }
+    .al-search-input {
+      flex: 1;
+      border: none;
+      background: none;
+      font-size: 13px;
+      color: #333;
+      outline: none;
+    }
+    .al-search-tip { font-size: 11px; color: var(--gold); text-decoration: none; white-space: nowrap; }
+    .al-search-tip:hover { text-decoration: underline; }
+    .al-clear-btn {
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: #999;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .al-clear-btn:hover { color: #333; }
+
+    /* Filters */
+    .al-filters {
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+      padding: 0 20px;
+    }
+    .al-filters-toggle {
+      padding: 10px 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      cursor: pointer;
+      user-select: none;
+    }
+    .al-filters-toggle:hover { color: var(--gold); }
+    .al-filters-body { padding-bottom: 12px; }
+    .al-filters-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .al-filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .al-filter-group label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #999;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+    .al-filter-group select {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 5px 8px;
+      font-size: 12px;
+      color: #444;
+      background: #fff;
+      cursor: pointer;
+    }
+    .al-filters-row2 {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .al-sortby {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .al-sortby label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #999;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+    .al-sortby-sel {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 12px;
+      color: #444;
+      background: #fff;
+    }
+    .al-asset-type, .al-layout-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+    .al-type-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #999;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+    .al-type-btn {
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      color: #666;
+      background: #fff;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .al-type-btn.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    .al-layout-btn {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      width: 28px;
+      height: 28px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 11px;
+      color: #888;
+      transition: all .15s;
+    }
+    .al-layout-btn.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* Contador */
+    .al-count-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+    }
+    .al-count {
+      font-size: 12px;
+      color: #888;
+      white-space: nowrap;
+    }
+    .al-count-line {
+      flex: 1;
+      height: 1px;
+      background: #ddd;
+    }
+
+    /* Grid de cards */
+    .al-grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 20px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      align-content: start;
+    }
+
+    .al-card {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow .15s;
+    }
+    .al-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+    }
+
+    .al-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 10px 4px;
+    }
+    .al-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: #888;
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .al-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #ccc;
+    }
+    .al-tag-none {
+      font-size: 10px;
+      color: #aaa;
+    }
+
+    .al-card-title {
+      padding: 2px 10px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #222;
+      line-height: 1.4;
+    }
+
+    .al-card-thumb {
+      background: linear-gradient(135deg, var(--dark-2) 0%, var(--dark-4) 100%);
+      border-bottom: 2px solid var(--gold-dim);
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .al-thumb-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+    .al-thumb-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+    .al-thumb-logo img {
+      max-width: 60%;
+      max-height: 60%;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.85;
+    }
+
+    .al-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .al-act {
+      background: none;
+      border: none;
+      font-size: 13px;
+      color: #bbb;
+      cursor: pointer;
+      padding: 2px 4px;
+      transition: color .15s;
+    }
+    .al-act:hover { color: var(--gold); }
+    .al-act.favorited { color: #e53935 !important; }
+    .al-act.favorited:hover { color: #c62828 !important; }
+
+    /* Ícones SVG (substituem emojis) */
+    .icon-svg { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em;
+      stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-item .ni-icon .icon-svg { width: 15px; height: 15px; }
+    .al-act .icon-svg { width: 15px; height: 15px; }
+    .al-act.favorited .icon-svg { fill: currentColor; }
+    .ec-event-icon .icon-svg, .al-search-icon .icon-svg { width: 14px; height: 14px; vertical-align: -0.15em; }
+    .modal-btn .icon-svg { width: 14px; height: 14px; vertical-align: -0.15em; margin-right: 4px; }
+    .al-act-count {
+      font-size: 10px;
+      color: #ccc;
+      margin-left: auto;
+    }
+
+    .al-add-btn {
+      position: absolute;
+      bottom: 36px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #333;
+      color: #fff;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: background .15s;
+    }
+    .al-add-btn:hover { background: var(--gold); }
+
+    /* ═══════════════════════════════════════
+       EVENT CALENDAR PAGE
+    ═══════════════════════════════════════ */
+    #pg-event-calendar { background: #f5f5f5; }
+
+    .ec-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .ec-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+      position: relative;
+    }
+
+    .ec-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ec-nav-btn {
+      background: none;
+      border: none;
+      font-size: 26px;
+      color: #333;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+      transition: color .15s;
+    }
+    .ec-nav-btn:hover { color: var(--gold); }
+
+    .ec-month-label {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    .ec-view-btns {
+      position: absolute;
+      right: 20px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .ec-view-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all .15s;
+    }
+    .ec-view-btn:nth-child(1) { color: #9e9e9e; }
+    .ec-view-btn:nth-child(2) { color: #bdbdbd; }
+    .ec-view-btn:nth-child(3) { color: #b0bec5; }
+    .ec-view-btn:nth-child(4) { color: var(--gold); border-color: var(--gold); }
+    .ec-view-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    .ec-body {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .ec-sidebar {
+      width: 130px;
+      flex-shrink: 0;
+      padding: 16px 12px;
+      background: #fff;
+      border-right: 1px solid #e8e8e8;
+    }
+
+    .ec-sidebar-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #999;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .ec-check-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #444;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .ec-check { accent-color: var(--gold); width: 14px; height: 14px; }
+
+    .ec-check-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .ec-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .ec-event-card {
+      width: 100%;
+      max-width: 520px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px 20px;
+      transition: box-shadow .15s;
+    }
+    .ec-event-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .ec-event-card.ec-highlight { border-color: #c5c8e8; background: #f6f7fb; }
+
+    .ec-event-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .ec-event-cat {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .ec-cat-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .ec-cat-trade  { background: var(--gold); }
+    .ec-cat-holiday { background: #555; }
+    .ec-cat-label-trade  { color: var(--gold); }
+    .ec-cat-label-holiday { color: #555; }
+
+    .ec-event-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+    .ec-event-icon { font-size: 13px; color: #aaa; }
+
+    .ec-empty {
+      color: #aaa;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+
+    /* ───────────────────────────────────
+       CONTAINER 3 — Calendário
+    ─────────────────────────────────── */
+    .cal-container {
+      margin: 0 16px 16px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+      border: 1px solid #ddd;
+    }
+
+    .cal-container .section-header {
+      padding: 14px 20px 0;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cal-month-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .cal-nav {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-size: 20px;
+      color: #444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: background 0.15s;
+    }
+    .cal-nav:hover { background: #f5f5f5; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+
+    .cal-dow {
+      padding: 8px 0;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      background: #fafafa;
+    }
+    .cal-dow.today-col { color: var(--gold); }
+
+    .cal-day {
+      min-height: 76px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 5px 6px;
+      position: relative;
+    }
+    .cal-day:nth-child(7n) { border-right: none; }
+    .cal-day.other-month .cal-day-num { color: #ccc; }
+
+    .cal-day-num {
+      font-size: 12px;
+      color: #777;
+      text-align: right;
+      margin-bottom: 3px;
+      line-height: 22px;
+    }
+
+    .cal-day.today .cal-day-num {
+      background: var(--gold);
+      color: #fff;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      float: right;
+    }
+
+    .cal-event {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      clear: both;
+    }
+    .cal-event.ev-gold  { background: var(--gold); color: #fff; }
+    .cal-event.ev-dark  { background: #444;         color: #fff; }
+    .cal-event.ev-green { background: #4caf50;      color: #fff; }
+
+    .cal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: #fafafa;
+    }
+
+    .cal-legend {
+      display: flex;
+      gap: 14px;
+      font-size: 11px;
+      color: #555;
+      flex-wrap: wrap;
+    }
+    .cal-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cal-legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .cal-show-all {
+      font-size: 12px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .cal-show-all:hover { text-decoration: underline; }
+
+  /* ── Transição de páginas ── */
+  .page-view { animation: pgFadeIn .25s ease; }
+  @keyframes pgFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── Toasts ── */
+  #toast-container {
+    position: fixed; bottom: 24px; right: 24px;
+    display: flex; flex-direction: column; gap: 8px;
+    z-index: 9999; pointer-events: none;
+  }
+  .toast {
+    display: flex; align-items: center; gap: 10px;
+    background: #222; color: #fff;
+    padding: 10px 16px; border-radius: 8px;
+    font-size: 13px; font-weight: 500;
+    box-shadow: 0 4px 16px rgba(0,0,0,.25);
+    pointer-events: all;
+    animation: toastIn .25s ease;
+    max-width: 300px;
+  }
+  .toast.success { border-left: 3px solid #4caf50; }
+  .toast.info    { border-left: 3px solid var(--gold); }
+  .toast.error   { border-left: 3px solid #f44336; }
+  @keyframes toastIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateX(20px); } }
+
+  /* ── Modal de ativo ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 8000;
+    display: flex; align-items: center; justify-content: center;
+    animation: pgFadeIn .2s ease;
+  }
+  .modal-box {
+    background: #fff; border-radius: 12px;
+    width: 520px; max-width: 95vw;
+    box-shadow: 0 24px 64px rgba(0,0,0,.25);
+    overflow: hidden;
+    animation: modalIn .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes modalIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+  .modal-thumb {
+    background: linear-gradient(135deg, var(--dark-2) 0%, var(--dark-4) 100%);
+    border-bottom: 2px solid var(--gold-dim);
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-thumb img { max-height: 120px; max-width: 60%; filter: brightness(0) invert(1); opacity: .85; }
+  .modal-body { padding: 20px 24px; }
+  .modal-title { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 8px; line-height: 1.4; }
+  .modal-tags { display: flex; gap: 6px; margin-bottom: 16px; }
+  .modal-tag {
+    font-size: 11px; font-weight: 700; padding: 3px 8px;
+    border-radius: 4px; background: #f0f0f0; color: #666;
+  }
+  .modal-actions { display: flex; gap: 10px; }
+  .modal-btn {
+    flex: 1; padding: 10px; border-radius: 6px;
+    border: 1px solid #ddd; background: #fff;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all .15s; color: #444;
+  }
+  .modal-btn:hover { background: #f5f5f5; }
+  .modal-btn.primary { background: var(--gold); color: #fff; border-color: var(--gold); }
+  .modal-btn.primary:hover { background: var(--gold-dim); }
+  .modal-close {
+    position: absolute; top: 12px; right: 16px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(0,0,0,.15); border: none;
+    color: #fff; font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .15s;
+  }
+  .modal-close:hover { background: rgba(0,0,0,.3); }
+  .modal-thumb { position: relative; }
+
+  /* ── Scroll to top ── */
+  #scrollTopBtn {
+    position: fixed; bottom: 80px; right: 24px;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--gold); color: #fff; border: none;
+    font-size: 18px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    display: none; align-items: center; justify-content: center;
+    z-index: 999; transition: opacity .2s, transform .2s;
+  }
+  #scrollTopBtn:hover { transform: translateY(-2px); }
+
+  /* ── Animação de entrada dos cards ── */
+  .al-card { animation: cardIn .3s ease both; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── Pulse no dia de hoje no calendário ── */
+  .cal-day.today .cal-day-num {
+    animation: todayPulse 2s ease-in-out infinite;
+  }
+  @keyframes todayPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,.5); }
+    50%       { box-shadow: 0 0 0 6px rgba(201,168,76,0); }
+  }
+
+  /* ── Popup de evento no calendário ── */
+  .cal-popup {
+    position: absolute; z-index: 100;
+    background: #fff; border: 1px solid #ddd;
+    border-radius: 8px; padding: 12px 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    min-width: 200px; font-size: 12px;
+    animation: pgFadeIn .15s ease;
+  }
+  .cal-popup-title { font-weight: 700; color: #111; margin-bottom: 6px; }
+  .cal-popup-row { display: flex; align-items: center; gap: 6px; color: #666; margin-bottom: 3px; }
+  .cal-popup-close {
+    position: absolute; top: 6px; right: 8px;
+    background: none; border: none; cursor: pointer;
+    font-size: 14px; color: #aaa;
+  }
+
+  /* ── Highlight de busca ── */
+  .hl { background: rgba(201,168,76,.35); border-radius: 2px; }
+
+  /* ── Animação de contador ── */
+  @keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ── Skeleton loader ── */
+  .skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: skeleton 1.4s infinite;
+    border-radius: 4px;
+  }
+  @keyframes skeleton { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+
+  /* ── Seção de entrada ── */
+  .section-animate { opacity: 0; transform: translateY(16px); transition: opacity .4s ease, transform .4s ease; }
+  .section-animate.visible { opacity: 1; transform: translateY(0); }
+    /* ─── Blocos de seção (containers) + cards maiores ─── */
+    .content { width: 100%; max-width: 1500px; margin: 0 auto; padding: 22px 30px 40px; }
+    .block { background: #fff; border: 1px solid #e2e2e2; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.08); padding: 20px 24px; margin-bottom: 22px; }
+    .block .section-header { margin-top: 0; }
+    .block-flush { padding: 0; overflow: hidden; }
+    .block-flush .hero { border-radius: 12px; overflow: hidden; }
+    .sidebar .nav-item { text-decoration: none; }
+</style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-brand">
+
+      <img src="assets/logo-vmi.png"
+           alt="VMI Médica" id="vmiLogoImg" style="height:38px; width:auto; display:block; cursor:pointer;" onclick="location.href='index.html'" title="Ir para início">
+
+
+      <div class="header-divider"></div>
+      <span style="font-size:13px; font-weight:500; color:#888; letter-spacing:3px; font-family:inherit; line-height:1;">BARSA</span>
+
+    </div>
+
+  </header>
+
+  <div class="shell">
+    <nav class="sidebar">
+      <a class="nav-item" href="index.html">
+        <span class="ni-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg></span>
+        <span class="ni-label">Início</span>
+      </a>
+      <a class="nav-item active" href="biblioteca-recursos.html">
+        <span class="ni-icon"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        <span class="ni-label">Biblioteca de Recursos</span>
+      </a>
+      <a class="nav-item" href="calendario-eventos.html">
+        <span class="ni-icon"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></span>
+        <span class="ni-label">Calendário de Eventos</span>
+      </a>
+      <a class="nav-item" href="#">
+        <span class="ni-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="ni-label">CRM</span>
+      </a>
+      <a class="nav-item" href="#">
+        <span class="ni-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg></span>
+        <span class="ni-label">Treinamentos</span>
+      </a>
+      <a class="nav-item" href="#">
+        <span class="ni-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.5 8.5 8.5 0 0 1-3.9-.9L3 20l1.9-4.1A8.38 8.38 0 0 1 4 11.5 8.5 8.5 0 0 1 12 3a8.38 8.38 0 0 1 9 8.5z"/></svg></span>
+        <span class="ni-label">Fórum</span>
+      </a>
+    </nav>
+
+    <main class="main">
+    <div id="pg-asset-library" style="flex:1; overflow:hidden; display:flex;">
+      <div class="al-wrap">
+
+        <!-- Painel esquerdo: coleções -->
+        <div class="al-sidebar">
+          <div class="al-back" onclick="location.href='index.html'">&#8592; Voltar</div>
+          <h2 class="al-title">BIBLIOTECA DE RECURSOS</h2>
+          <div class="al-tabs">
+            <button class="al-tab active" onclick="switchTab(this,'collections')">COLEÇÕES</button>
+            <button class="al-tab" onclick="switchTab(this,'playbooks')">PLAYBOOKS</button>
+          </div>
+          <div id="al-tab-collections" class="al-tab-panel">
+            <div class="al-coll-item active" data-filter="all">&#9776; Todos</div>
+            <div class="al-coll-item al-coll-parent" data-filter="vmi">
+              <span class="al-arrow">&#9658;</span> VMI Médica Docs
+              <div class="al-coll-sub" data-filter="vmi">Atualizações</div>
+            </div>
+            <div class="al-coll-item al-coll-parent" data-filter="radio">
+              <span class="al-arrow">&#9658;</span> Proteção Radiológica
+            </div>
+            <div class="al-coll-item al-coll-parent" data-filter="logistic">
+              <span class="al-arrow">&#9658;</span> Logística e Importação/Exportação
+            </div>
+            <div class="al-coll-item al-coll-parent" data-filter="marketing">
+              <span class="al-arrow">&#9658;</span> Marketing
+            </div>
+            <div class="al-coll-item al-coll-parent" data-filter="technical">
+              <span class="al-arrow">&#9658;</span> Técnico/Engenharia
+            </div>
+          </div>
+          <div id="al-tab-playbooks" class="al-tab-panel" style="display:none">
+            <div class="al-coll-item" data-filter="sales">Playbooks de Vendas</div>
+            <div class="al-coll-item" data-filter="technical-pb">Playbooks Técnicos</div>
+          </div>
+        </div>
+
+        <!-- Conteúdo principal -->
+        <div class="al-body">
+
+          <!-- Barra de busca -->
+          <div class="al-search-row">
+            <div class="al-search-wrap">
+              <span class="al-search-icon"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></span>
+              <input type="text" class="al-search-input" id="alSearchInput" placeholder="Buscar um recurso específico..." oninput="alApplyFilters()">
+            </div>
+            <a href="#" class="al-search-tip">Dicas de Busca</a>
+            <button class="al-clear-btn" onclick="alClear()">Limpar</button>
+          </div>
+
+          <!-- Filtros -->
+          <div class="al-filters" id="alFilters">
+            <div class="al-filters-toggle" onclick="toggleFilters()">
+              <span id="alFilterArrow">&#9650;</span> Filters
+            </div>
+            <div class="al-filters-body" id="alFiltersBody">
+              <div class="al-filters-row">
+                <div class="al-filter-group">
+                  <label>COLEÇÃO</label>
+                  <select id="alFilterColl" onchange="alApplyFilters()"><option value="">Todas</option><option value="vmi">VMI Médica Docs</option><option value="radio">Proteção Radiológica</option><option value="logistic">Logística</option><option value="marketing">Marketing</option><option value="technical">Técnico/Engenharia</option></select>
+                </div>
+                <div class="al-filter-group">
+                  <label>CATEGORIA</label>
+                  <select id="alFilterCat" onchange="alApplyFilters()"><option value="">Todas</option><option value="manual">Manual</option><option value="brochure">Catálogo</option><option value="guide">Guia</option></select>
+                </div>
+                <div class="al-filter-group">
+                  <label>TIPO DE ARQUIVO</label>
+                  <select id="alFilterType" onchange="alApplyFilters()"><option value="">Todos</option><option value="pdf">PDF</option><option value="pptx">PPTX</option><option value="docx">DOCX</option></select>
+                </div>
+                <div class="al-filter-group">
+                  <label>IDIOMA</label>
+                  <select id="alFilterLang" onchange="alApplyFilters()"><option value="">Todos</option><option value="pt">Português</option><option value="en">Inglês</option><option value="es">Espanhol</option></select>
+                </div>
+              </div>
+              <div class="al-filters-row2">
+                <div class="al-sortby">
+                  <label>ORDENAR POR</label>
+                  <select class="al-sortby-sel" id="alSortSel" onchange="alApplyFilters()"><option value="newest">Mais recente</option><option value="oldest">Mais antigo</option><option value="az">A–Z</option><option value="za">Z–A</option></select>
+                </div>
+                <div class="al-asset-type">
+                  <span class="al-type-label">TIPO DE ATIVO</span>
+                  <button class="al-type-btn active" onclick="alSetType(this,'co')">Co-brandável</button>
+                  <button class="al-type-btn" onclick="alSetType(this,'non')">Não Co-brandável</button>
+                </div>
+                <div class="al-layout-btns">
+                  <span class="al-type-label">LAYOUT</span>
+                  <button class="al-layout-btn active" title="Grid 4 colunas" onclick="alSetLayout(this,4)">&#9632;&#9632;</button>
+                  <button class="al-layout-btn" title="Grid 2 colunas" onclick="alSetLayout(this,2)">&#9636;&#9636;</button>
+                  <button class="al-layout-btn" title="Lista" onclick="alSetLayout(this,1)">&#9776;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contador -->
+          <div class="al-count-bar">
+            <span class="al-count" id="alCount">846 ativo(s) encontrado(s)</span>
+            <div class="al-count-line"></div>
+          </div>
+
+          <!-- Grid de cards -->
+          <div class="al-grid" id="alGrid">
+
+            <div class="al-card" data-cat="vmi" data-type="pdf" data-lang="pt" data-title="MAN.07.09.319.GSA_01R - Manual de Operação - Spectrum Manager">
+              <div class="al-card-meta"><span class="al-tag">PDF</span><span class="al-dot"></span><span class="al-tag-none">PT</span></div>
+              <div class="al-card-title">MAN.07.09.319.GSA_01R - Manual de Operação - Spectrum Manager</div>
+              <div class="al-card-thumb"><div class="al-thumb-inner"><div class="al-thumb-logo">▲</div></div></div>
+              <div class="al-card-actions">
+                <button class="al-act" title="Visualizar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="al-act" title="Baixar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                <button class="al-act" title="Favoritar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                <button class="al-act" title="Compartilhar"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <span class="al-act-count">0/0</span>
+              </div>
+              <button class="al-add-btn">+</button>
+            </div>
+
+            <div class="al-card" data-cat="vmi" data-type="pdf" data-lang="pt" data-title="MAN.07.09.110.GSA_02R - Spectrum 5536 - Manual de Manutenção">
+              <div class="al-card-meta"><span class="al-tag">PDF</span><span class="al-dot"></span><span class="al-tag-none">PT</span></div>
+              <div class="al-card-title">MAN.07.09.110.GSA_02R - Spectrum 5536 - Manual de Manutenção</div>
+              <div class="al-card-thumb"><div class="al-thumb-inner"><div class="al-thumb-logo">▲</div></div></div>
+              <div class="al-card-actions">
+                <button class="al-act" title="Visualizar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="al-act" title="Baixar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                <button class="al-act" title="Favoritar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                <button class="al-act" title="Compartilhar"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <span class="al-act-count">0/0</span>
+              </div>
+              <button class="al-add-btn">+</button>
+            </div>
+
+            <div class="al-card" data-cat="technical" data-type="pdf" data-lang="es" data-title="MAN.07.09.142.GSA_05R.SP - Manual de Pre Instalación Spectrum">
+              <div class="al-card-meta"><span class="al-tag">PDF</span><span class="al-dot"></span><span class="al-tag-none">ES</span></div>
+              <div class="al-card-title">MAN.07.09.142.GSA_05R.SP - Manual de Pre Instalación Spectrum</div>
+              <div class="al-card-thumb"><div class="al-thumb-inner"><div class="al-thumb-logo">▲</div></div></div>
+              <div class="al-card-actions">
+                <button class="al-act" title="Visualizar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="al-act" title="Baixar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                <button class="al-act" title="Favoritar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                <button class="al-act" title="Compartilhar"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <span class="al-act-count">0/0</span>
+              </div>
+              <button class="al-add-btn">+</button>
+            </div>
+
+            <div class="al-card" data-cat="technical" data-type="pdf" data-lang="es" data-title="MAN.07.09.325.GSA_02R ES - Manual de Pre-Instalación">
+              <div class="al-card-meta"><span class="al-tag">PDF</span><span class="al-dot"></span><span class="al-tag-none">ES</span></div>
+              <div class="al-card-title">MAN.07.09.325.GSA_02R ES - Manual de Pre-Instalación</div>
+              <div class="al-card-thumb"><div class="al-thumb-inner"><div class="al-thumb-logo">▲</div></div></div>
+              <div class="al-card-actions">
+                <button class="al-act" title="Visualizar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="al-act" title="Baixar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                <button class="al-act" title="Favoritar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                <button class="al-act" title="Compartilhar"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <span class="al-act-count">0/0</span>
+              </div>
+              <button class="al-add-btn">+</button>
+            </div>
+
+            <div class="al-card" data-cat="radio" data-type="pdf" data-lang="es" data-title="MAN.07.09.323.GSA_03R ES - Manual de Operación Flatscan DF-">
+              <div class="al-card-meta"><span class="al-tag">PDF</span><span class="al-dot"></span><span class="al-tag-none">ES</span></div>
+              <div class="al-card-title">MAN.07.09.323.GSA_03R ES - Manual de Operación Flatscan DF-</div>
+              <div class="al-card-thumb"><div class="al-thumb-inner al-thumb-device"><div class="al-thumb-logo">▲</div></div></div>
+              <div class="al-card-actions">
+                <button class="al-act" title="Visualizar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="al-act" title="Baixar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                <button class="al-act" title="Favoritar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                <button class="al-act" title="Compartilhar"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <span class="al-act-count">0/0</span>
+              </div>
+              <button class="al-add-btn">+</button>
+            </div>
+
+            <div class="al-card" data-cat="radio" data-type="pdf" data-lang="en" data-title="MAN.07.09.254.GSA_03R EN - Operation Manual Flatscan DF-80">
+              <div class="al-card-meta"><span class="al-tag">PDF</span><span class="al-dot"></span><span class="al-tag-none">EN</span></div>
+              <div class="al-card-title">MAN.07.09.254.GSA_03R EN - Operation Manual Flatscan DF-80</div>
+              <div class="al-card-thumb"><div class="al-thumb-inner al-thumb-device"><div class="al-thumb-logo">▲</div></div></div>
+              <div class="al-card-actions">
+                <button class="al-act" title="Visualizar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="al-act" title="Baixar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                <button class="al-act" title="Favoritar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                <button class="al-act" title="Compartilhar"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <span class="al-act-count">0/0</span>
+              </div>
+              <button class="al-add-btn">+</button>
+            </div>
+
+            <div class="al-card" data-cat="logistic" data-type="pdf" data-lang="es" data-title="MAN.07.09.322.GSA_02R ES - Manual de mantenimiento">
+              <div class="al-card-meta"><span class="al-tag">PDF</span><span class="al-dot"></span><span class="al-tag-none">ES</span></div>
+              <div class="al-card-title">MAN.07.09.322.GSA_02R ES - Manual de mantenimiento</div>
+              <div class="al-card-thumb"><div class="al-thumb-inner al-thumb-device"><div class="al-thumb-logo">▲</div></div></div>
+              <div class="al-card-actions">
+                <button class="al-act" title="Visualizar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="al-act" title="Baixar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                <button class="al-act" title="Favoritar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                <button class="al-act" title="Compartilhar"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <span class="al-act-count">0/0</span>
+              </div>
+              <button class="al-add-btn">+</button>
+            </div>
+
+            <div class="al-card" data-cat="logistic" data-type="pdf" data-lang="en" data-title="MAN.07.09.321.GSA_02R EN - Maintenance Manual FLATSCAN DF-">
+              <div class="al-card-meta"><span class="al-tag">PDF</span><span class="al-dot"></span><span class="al-tag-none">EN</span></div>
+              <div class="al-card-title">MAN.07.09.321.GSA_02R EN - Maintenance Manual FLATSCAN DF-</div>
+              <div class="al-card-thumb"><div class="al-thumb-inner al-thumb-device"><div class="al-thumb-logo">▲</div></div></div>
+              <div class="al-card-actions">
+                <button class="al-act" title="Visualizar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="al-act" title="Baixar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+                <button class="al-act" title="Favoritar"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                <button class="al-act" title="Compartilhar"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+                <span class="al-act-count">0/0</span>
+              </div>
+              <button class="al-add-btn">+</button>
+            </div>
+
+          </div><!-- /al-grid -->
+        </div><!-- /al-body -->
+      </div><!-- /al-wrap -->
+    </div><!-- /pg-asset-library -->
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <button id="scrollTopBtn" title="Voltar ao topo">&#8679;</button>
+
+<script>
+  // ── Dados globais de eventos ──
+  function onReady(fn){ if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', fn); } else { fn(); } }
+
+  var EC_EVENTS = [
+    {
+      id: 1, cat: 'trade',
+      title: '8ª Convenção Nacional de Vendas VMI Médica e Alfamed',
+      dateFrom: '2026-02-28', dateTo: '2026-02-28',
+      allDay: true, location: 'Brasil · Tema: Escalar para Liderar'
+    },
+    {
+      id: 2, cat: 'trade',
+      title: 'Hospitalar 2026',
+      dateFrom: '2026-05-19', dateTo: '2026-05-22',
+      allDay: true, location: 'São Paulo Expo · Estande G-40'
+    },
+    {
+      id: 3, cat: 'trade',
+      title: 'Entrega 2º Mamógrafo Digimamo — Santa Casa BH',
+      dateFrom: '2025-09-30', dateTo: '2025-09-30',
+      allDay: true, location: 'Belo Horizonte · MG'
+    }
+  ];
+
+  // ── Navegação entre páginas ──
+  function showPage(page) {
+    var pages = ['home', 'asset-library', 'event-calendar'];
+    pages.forEach(function(p) {
+      var el = document.getElementById('pg-' + p);
+      if (!el) return;
+      if (p === page) {
+        el.style.display = p === 'home' ? 'block' : 'flex';
+      } else {
+        el.style.display = 'none';
+      }
+      var nav = document.getElementById('nav-' + p);
+      if (nav) nav.classList.toggle('active', p === page);
+    });
+    if (page === 'event-calendar') ecRender();
+  }
+
+  // ── Event Calendar JS ──
+  var ecCur = new Date(2026, 4, 1);
+
+  function ecMonthName(d) {
+    return d.toLocaleString('pt-BR', { month: 'long', year: 'numeric' });
+  }
+
+  function ecInMonth(ev, year, month) {
+    var from = new Date(ev.dateFrom);
+    var to   = new Date(ev.dateTo);
+    var mStart = new Date(year, month, 1);
+    var mEnd   = new Date(year, month + 1, 0);
+    return from <= mEnd && to >= mStart;
+  }
+
+  function ecFmtDate(str) {
+    var d = new Date(str);
+    return d.toLocaleString('pt-BR', { month: 'long', day: 'numeric' });
+  }
+
+  function ecRender() {
+    var lbl = document.getElementById('ecMonthLabel');
+    if (lbl) lbl.textContent = ecMonthName(ecCur);
+
+    var list = document.getElementById('ecList');
+    if (!list) return;
+    list.innerHTML = '';
+
+    var activeCats = {};
+    document.querySelectorAll('.ec-check').forEach(function(cb) {
+      activeCats[cb.dataset.cat] = cb.checked;
+    });
+
+    var filtered = EC_EVENTS.filter(function(ev) {
+      return ecInMonth(ev, ecCur.getFullYear(), ecCur.getMonth()) &&
+             activeCats[ev.cat] !== false;
+    });
+
+    if (!filtered.length) {
+      list.innerHTML = '<div class="ec-empty">Nenhum evento neste mês.</div>';
+      return;
+    }
+
+    filtered.forEach(function(ev, i) {
+      var card = document.createElement('div');
+      card.className = 'ec-event-card' + (i === 0 ? ' ec-highlight' : '');
+
+      var catLabel = ev.cat === 'trade' ? 'Feira' : 'Feriado';
+      var catClass = ev.cat === 'trade' ? 'ec-cat-trade' : 'ec-cat-holiday';
+      var dateStr  = ecFmtDate(ev.dateFrom) + ' – ' + ecFmtDate(ev.dateTo);
+      var locRow   = ev.location
+        ? '<div class="ec-event-row"><span class="ec-event-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>' + ev.location + '</div>'
+        : '';
+
+      card.innerHTML =
+        '<div class="ec-event-name">' + ev.title + '</div>' +
+        '<div class="ec-event-cat">' +
+          '<span class="ec-cat-dot ' + catClass + '"></span>' +
+          '<span class="' + catClass.replace('dot','label') + '">' + catLabel + '</span>' +
+        '</div>' +
+        '<div class="ec-event-row"><span class="ec-event-icon"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></span>' + dateStr + '</div>' +
+        '<div class="ec-event-row"><span class="ec-event-icon"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>Dia todo</div>' +
+        locRow;
+
+      list.appendChild(card);
+    });
+  }
+
+  onReady(function() {
+    var prev = document.getElementById('ecPrev');
+    var next = document.getElementById('ecNext');
+    if (prev) prev.addEventListener('click', function() {
+      ecCur.setMonth(ecCur.getMonth() - 1); ecRender();
+    });
+    if (next) next.addEventListener('click', function() {
+      ecCur.setMonth(ecCur.getMonth() + 1); ecRender();
+    });
+    document.querySelectorAll('.ec-check').forEach(function(cb) {
+      cb.addEventListener('change', ecRender);
+    });
+    document.querySelectorAll('.ec-view-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.ec-view-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+      });
+    });
+  });
+
+  // ── Asset Library: filtro + busca + layout + ordenação ──
+  function alApplyFilters() {
+    var query   = (document.getElementById('alSearchInput') || {}).value || '';
+    query = query.toLowerCase().trim();
+    var collVal = (document.getElementById('alFilterColl') || {}).value || '';
+    var typeVal = (document.getElementById('alFilterType') || {}).value || '';
+    var langVal = (document.getElementById('alFilterLang') || {}).value || '';
+    var sortVal = (document.getElementById('alSortSel')    || {}).value || 'newest';
+
+    var cards = Array.prototype.slice.call(
+      document.querySelectorAll('#alGrid .al-card')
+    );
+
+    var visible = cards.filter(function(c) {
+      var title = (c.dataset.title || '').toLowerCase();
+      var cat   = c.dataset.cat  || '';
+      var type  = c.dataset.type || '';
+      var lang  = c.dataset.lang || '';
+
+      if (query   && title.indexOf(query) === -1) return false;
+      if (collVal && cat  !== collVal) return false;
+      if (typeVal && type !== typeVal) return false;
+      if (langVal && lang !== langVal) return false;
+      return true;
+    });
+
+    // Ordenação
+    visible.sort(function(a, b) {
+      var ta = (a.dataset.title || '').toLowerCase();
+      var tb = (b.dataset.title || '').toLowerCase();
+      if (sortVal === 'az')  return ta < tb ? -1 : ta > tb ? 1 : 0;
+      if (sortVal === 'za')  return ta > tb ? -1 : ta < tb ? 1 : 0;
+      return 0;
+    });
+
+    // Mostrar/ocultar
+    cards.forEach(function(c) { c.style.display = 'none'; });
+    visible.forEach(function(c) { c.style.display = ''; });
+
+    // Reordenar no DOM
+    var grid = document.getElementById('alGrid');
+    if (grid && (sortVal === 'az' || sortVal === 'za')) {
+      visible.forEach(function(c) { grid.appendChild(c); });
+    }
+
+    // Atualizar contador
+    var cnt = document.getElementById('alCount');
+    if (cnt) cnt.textContent = visible.length + ' ativo(s) encontrado(s)';
+  }
+
+  function alSetLayout(btn, cols) {
+    document.querySelectorAll('.al-layout-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var grid = document.getElementById('alGrid');
+    if (!grid) return;
+    if (cols === 1) {
+      grid.style.gridTemplateColumns = '1fr';
+      grid.style.gap = '8px';
+    } else if (cols === 2) {
+      grid.style.gridTemplateColumns = 'repeat(2, 1fr)';
+      grid.style.gap = '14px';
+    } else {
+      grid.style.gridTemplateColumns = 'repeat(4, 1fr)';
+      grid.style.gap = '14px';
+    }
+  }
+
+  function alSetType(btn, type) {
+    document.querySelectorAll('.al-type-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+  }
+
+  function alClear() {
+    // 1. Limpa busca
+    var inp = document.getElementById('alSearchInput');
+    if (inp) inp.value = '';
+
+    // 2. Reseta dropdowns
+    ['alFilterColl','alFilterCat','alFilterType','alFilterLang'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    var sort = document.getElementById('alSortSel');
+    if (sort) sort.value = 'newest';
+
+    // 3. Reseta sidebar para "Todos"
+    document.querySelectorAll('.al-coll-item').forEach(function(item) {
+      item.classList.remove('active');
+    });
+    var allItem = document.querySelector('.al-coll-item[data-filter="all"]');
+    if (allItem) allItem.classList.add('active');
+
+    // 4. Remove highlights de busca dos títulos
+    document.querySelectorAll('#alGrid .al-card-title').forEach(function(el) {
+      el.innerHTML = el.textContent;
+    });
+
+    // 5. Mostra todos os cards
+    document.querySelectorAll('#alGrid .al-card').forEach(function(c) {
+      c.style.display = '';
+    });
+
+    // 6. Atualiza contador
+    var total = document.querySelectorAll('#alGrid .al-card').length;
+    var cnt = document.getElementById('alCount');
+    if (cnt) cnt.textContent = total + ' ativo(s) encontrado(s)';
+  }
+
+  // ── Tabs da biblioteca ──
+  function switchTab(btn, tab) {
+    document.querySelectorAll('.al-tab').forEach(function(t){ t.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('.al-tab-panel').forEach(function(p){ p.style.display = 'none'; });
+    var panel = document.getElementById('al-tab-' + tab);
+    if (panel) panel.style.display = 'block';
+  }
+
+  // ── Toggle filtros ──
+  function toggleFilters() {
+    var body = document.getElementById('alFiltersBody');
+    var arrow = document.getElementById('alFilterArrow');
+    if (!body) return;
+    var hidden = body.style.display === 'none';
+    body.style.display = hidden ? 'block' : 'none';
+    arrow.innerHTML = hidden ? '&#9650;' : '&#9660;';
+  }
+
+  // Botões de tipo de asset e layout
+  onReady(function() {
+    // Injeta logo VMI em preto nos thumbnails da biblioteca
+    var logoEl = document.getElementById('vmiLogoImg');
+    if (logoEl) {
+      document.querySelectorAll('.al-thumb-logo').forEach(function(el) {
+        var img = document.createElement('img');
+        img.src = logoEl.src;
+        img.alt = 'VMI Médica';
+        el.innerHTML = '';
+        el.appendChild(img);
+      });
+    }
+
+    document.querySelectorAll('.al-type-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.al-type-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+      });
+    });
+    document.querySelectorAll('.al-layout-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.al-layout-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+      });
+    });
+    document.querySelectorAll('.al-coll-item').forEach(function(item) {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.al-coll-item').forEach(function(i){ i.classList.remove('active'); });
+        item.classList.add('active');
+        var filter = item.dataset.filter || 'all';
+        var sel = document.getElementById('alFilterColl');
+        if (sel) sel.value = filter === 'all' ? '' : filter;
+        alApplyFilters();
+      });
+    });
+  });
+
+(function () {
+  if (!document.getElementById('calGrid')) return;
+  var EVENTS = [
+    { date: '2026-02-28', label: '8ª Convenção Nacional de Vendas VMI & Alfamed', color: 'ev-dark' },
+    { date: '2026-05-19', label: 'Hospitalar 2026',                               color: 'ev-gold' },
+    { date: '2026-05-20', label: 'Hospitalar 2026',                               color: 'ev-gold' },
+    { date: '2026-05-21', label: 'Hospitalar 2026',                               color: 'ev-gold' },
+    { date: '2026-05-22', label: 'Hospitalar 2026',                               color: 'ev-gold' },
+    { date: '2025-09-30', label: 'Entrega 2º Mamógrafo Digimamo — Santa Casa BH', color: 'ev-dark' },
+  ];
+
+  var DAYS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  var now  = new Date();
+  var cur  = new Date(now.getFullYear(), now.getMonth(), 1);
+
+  function eventsOn(dateStr) {
+    return EVENTS.filter(function(e){ return e.date === dateStr; });
+  }
+
+  function fmt(year, month, day) {
+    var d = new Date(year, month, day);
+    return d.getFullYear() + '-' +
+      String(d.getMonth() + 1).padStart(2,'0') + '-' +
+      String(d.getDate()).padStart(2,'0');
+  }
+
+  function render() {
+    var year  = cur.getFullYear();
+    var month = cur.getMonth();
+
+    document.getElementById('calMonthLabel').textContent =
+      cur.toLocaleString('pt-BR', { month: 'long', year: 'numeric' });
+
+    var grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+
+    DAYS.forEach(function(d, i) {
+      var el = document.createElement('div');
+      el.className = 'cal-dow' + (now.getDay() === i ? ' today-col' : '');
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+
+    var firstDay    = new Date(year, month, 1).getDay();
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    var daysInPrev  = new Date(year, month, 0).getDate();
+
+    for (var i = 0; i < 42; i++) {
+      var cell = document.createElement('div');
+      cell.className = 'cal-day';
+      var dayNum, dateStr, isOther = false;
+
+      if (i < firstDay) {
+        dayNum  = daysInPrev - firstDay + i + 1;
+        dateStr = fmt(year, month - 1, dayNum);
+        isOther = true;
+      } else if (i >= firstDay + daysInMonth) {
+        dayNum  = i - firstDay - daysInMonth + 1;
+        dateStr = fmt(year, month + 1, dayNum);
+        isOther = true;
+      } else {
+        dayNum  = i - firstDay + 1;
+        dateStr = fmt(year, month, dayNum);
+      }
+
+      if (isOther) cell.classList.add('other-month');
+
+      var isToday = !isOther &&
+        now.getFullYear() === year &&
+        now.getMonth()    === month &&
+        now.getDate()     === dayNum;
+      if (isToday) cell.classList.add('today');
+
+      var num = document.createElement('div');
+      num.className   = 'cal-day-num';
+      num.textContent = dayNum;
+      cell.appendChild(num);
+
+      eventsOn(dateStr).forEach(function(ev) {
+        var bar = document.createElement('div');
+        bar.className   = 'cal-event ' + ev.color;
+        bar.textContent = ev.label;
+        cell.appendChild(bar);
+      });
+
+      grid.appendChild(cell);
+    }
+
+    var legend = document.getElementById('calLegend');
+    legend.innerHTML = '';
+    var seen = {};
+    var colorMap = { 'ev-gold': 'var(--gold)', 'ev-dark': '#444', 'ev-green': '#4caf50' };
+    EVENTS.forEach(function(ev) {
+      if (seen[ev.label]) return;
+      seen[ev.label] = true;
+      var item = document.createElement('span');
+      item.className = 'cal-legend-item';
+      item.innerHTML =
+        '<span class="cal-legend-dot" style="background:' + colorMap[ev.color] + '"></span>' +
+        ev.label;
+      legend.appendChild(item);
+    });
+  }
+
+  document.getElementById('calPrev').addEventListener('click', function() {
+    cur.setMonth(cur.getMonth() - 1); render();
+  });
+  document.getElementById('calNext').addEventListener('click', function() {
+    cur.setMonth(cur.getMonth() + 1); render();
+  });
+
+  render();
+})();
+
+(function() {
+  'use strict';
+
+  /* ─────────────────────────────────────
+     1. SISTEMA DE TOASTS
+  ───────────────────────────────────── */
+  function toast(msg, type, duration) {
+    type = type || 'info';
+    duration = duration || 3000;
+    var container = document.getElementById('toast-container');
+    var el = document.createElement('div');
+    el.className = 'toast ' + type;
+    el.innerHTML = '<span>' + msg + '</span>';
+    container.appendChild(el);
+    setTimeout(function() {
+      el.style.animation = 'toastOut .3s ease forwards';
+      setTimeout(function() { el.remove(); }, 300);
+    }, duration);
+  }
+  window.showToast = toast;
+
+  /* ─────────────────────────────────────
+     2. TRANSIÇÕES DE PÁGINA COM FADE
+  ───────────────────────────────────── */
+  var _origShowPage = window.showPage;
+  window.showPage = function(page) {
+    var pages = ['home', 'asset-library', 'event-calendar'];
+    pages.forEach(function(p) {
+      var el = document.getElementById('pg-' + p);
+      if (!el) return;
+      if (p === page) {
+        el.style.display = p === 'home' ? 'block' : 'flex';
+        el.classList.add('page-view');
+        setTimeout(function() { el.classList.remove('page-view'); }, 300);
+      } else {
+        el.style.display = 'none';
+      }
+      var nav = document.getElementById('nav-' + p);
+      if (nav) nav.classList.toggle('active', p === page);
+    });
+    if (page === 'event-calendar' && window.ecRender) ecRender();
+    if (page === 'asset-library') {
+      setTimeout(function() {
+        animateCards();
+        var allCards = document.querySelectorAll('#alGrid .al-card');
+        animateCounter(document.getElementById('alCount'),
+          allCards.length, ' ativo(s) encontrado(s)');
+      }, 50);
+    }
+  };
+
+  /* ─────────────────────────────────────
+     3. MODAL DE PRÉ-VISUALIZAÇÃO DE ATIVO
+  ───────────────────────────────────── */
+  function openAssetModal(card) {
+    if (document.querySelector('.modal-overlay')) return;
+    var title  = card.dataset.title || '';
+    var type   = (card.dataset.type  || 'PDF').toUpperCase();
+    var lang   = (card.dataset.lang  || '').toUpperCase();
+    var logoEl = document.getElementById('vmiLogoImg');
+    var logoSrc = logoEl ? logoEl.src : '';
+
+    var overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.innerHTML =
+      '<div class="modal-box">' +
+        '<div class="modal-thumb">' +
+          (logoSrc ? '<img src="' + logoSrc + '" alt="VMI">' : '<span style="font-size:48px;color:var(--gold)">▲</span>') +
+          '<button class="modal-close" onclick="closeAssetModal()">&#10005;</button>' +
+        '</div>' +
+        '<div class="modal-body">' +
+          '<div class="modal-title">' + title + '</div>' +
+          '<div class="modal-tags">' +
+            '<span class="modal-tag">' + type + '</span>' +
+            (lang ? '<span class="modal-tag">' + lang + '</span>' : '') +
+          '</div>' +
+          '<div class="modal-actions">' +
+            '<button class="modal-btn" onclick="closeAssetModal();showToast(\'Download iniciado\',\'success\')"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Baixar</button>' +
+            '<button class="modal-btn" onclick="closeAssetModal();showToast(\'Adicionado aos favoritos\',\'info\')"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>Favoritar</button>' +
+            '<button class="modal-btn primary" onclick="closeAssetModal();showToast(\'Abrindo visualização...\',\'info\')"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Visualizar</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeAssetModal();
+    });
+    document.body.appendChild(overlay);
+  }
+  window.closeAssetModal = function() {
+    var o = document.querySelector('.modal-overlay');
+    if (o) { o.style.animation = 'toastOut .2s ease forwards'; setTimeout(function(){ o.remove(); }, 200); }
+  };
+
+  /* ─────────────────────────────────────
+     4. ANIMAÇÃO DE CONTADOR
+  ───────────────────────────────────── */
+  function animateCounter(el, target, suffix) {
+    if (!el) return;
+    var start = 0, duration = 800, step = 16;
+    var steps = Math.ceil(duration / step);
+    var inc = Math.ceil(target / steps);
+    var timer = setInterval(function() {
+      start = Math.min(start + inc, target);
+      el.textContent = start + (suffix || '');
+      if (start >= target) clearInterval(timer);
+    }, step);
+  }
+
+  /* ─────────────────────────────────────
+     5. ANIMAÇÃO DE ENTRADA DOS CARDS
+  ───────────────────────────────────── */
+  function animateCards() {
+    var cards = document.querySelectorAll('#alGrid .al-card');
+    cards.forEach(function(c, i) {
+      c.style.opacity = '0';
+      c.style.transform = 'translateY(12px)';
+      setTimeout(function() {
+        c.style.transition = 'opacity .3s ease, transform .3s ease';
+        c.style.opacity = '';
+        c.style.transform = '';
+      }, i * 40);
+    });
+  }
+
+  /* ─────────────────────────────────────
+     6. HIGHLIGHT DE BUSCA
+  ───────────────────────────────────── */
+  var _origApplyFilters = window.alApplyFilters;
+  window.alApplyFilters = function() {
+    if (_origApplyFilters) _origApplyFilters();
+    var q = (document.getElementById('alSearchInput') || {}).value || '';
+    if (!q.trim()) return;
+    document.querySelectorAll('#alGrid .al-card:not([style*="display: none"]) .al-card-title').forEach(function(el) {
+      var text = el.textContent;
+      var re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      el.innerHTML = text.replace(re, '<span class="hl">$1</span>');
+    });
+    animateCards();
+  };
+
+  /* ─────────────────────────────────────
+     7. POPUP NO CALENDÁRIO (clique no dia)
+  ───────────────────────────────────── */
+  function setupCalendarPopup() {
+    var grid = document.getElementById('calGrid');
+    if (!grid) return;
+    var observer = new MutationObserver(function() {
+      grid.querySelectorAll('.cal-day').forEach(function(cell) {
+        if (cell._popupBound) return;
+        cell._popupBound = true;
+        cell.addEventListener('click', function(e) {
+          document.querySelectorAll('.cal-popup').forEach(function(p){ p.remove(); });
+          var events = cell.querySelectorAll('.cal-event');
+          if (!events.length) return;
+          var popup = document.createElement('div');
+          popup.className = 'cal-popup';
+          var html = '<button class="cal-popup-close" onclick="this.parentElement.remove()">&#10005;</button>';
+          events.forEach(function(ev) {
+            html += '<div class="cal-popup-title">' + ev.textContent + '</div>';
+            html += '<div class="cal-popup-row"><span><svg class="icon-svg" viewBox="0 0 24 24" style="width:13px;height:13px;vertical-align:-0.15em"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></span> ' +
+              new Date(cell.dataset && cell.dataset.date || '').toLocaleDateString('pt-BR') + '</div>';
+          });
+          popup.innerHTML = html;
+          popup.style.top = '100%';
+          popup.style.left = '0';
+          cell.style.position = 'relative';
+          cell.appendChild(popup);
+          e.stopPropagation();
+        });
+      });
+    });
+    observer.observe(grid, { childList: true });
+  }
+
+  /* ─────────────────────────────────────
+     8. BOTÃO SCROLL TO TOP
+  ───────────────────────────────────── */
+  function setupScrollTop() {
+    var btn = document.getElementById('scrollTopBtn');
+    if (!btn) return;
+    var main = document.querySelector('.main');
+    if (!main) return;
+    main.addEventListener('scroll', function() {
+      btn.style.display = main.scrollTop > 200 ? 'flex' : 'none';
+    });
+    btn.addEventListener('click', function() {
+      main.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ─────────────────────────────────────
+     9. ATALHOS DE TECLADO
+  ───────────────────────────────────── */
+  function setupKeyboard() {
+    document.addEventListener('keydown', function(e) {
+      // Esc — fecha modal
+      if (e.key === 'Escape') {
+        if (document.querySelector('.modal-overlay')) { closeAssetModal(); return; }
+        document.querySelectorAll('.cal-popup').forEach(function(p){ p.remove(); });
+      }
+      // Ctrl+K — foca na busca da biblioteca
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        var pg = document.getElementById('pg-asset-library');
+        if (pg && pg.style.display !== 'none') {
+          e.preventDefault();
+          var inp = document.getElementById('alSearchInput');
+          if (inp) inp.focus();
+        }
+      }
+    });
+    document.addEventListener('click', function() {
+      document.querySelectorAll('.cal-popup').forEach(function(p){ p.remove(); });
+    });
+  }
+
+  /* ─────────────────────────────────────
+     11. ANIMAÇÃO DE ENTRADA NAS SEÇÕES
+  ───────────────────────────────────── */
+  function setupSectionAnimations() {
+    var sections = document.querySelectorAll('.res-card, .event-card, .cal-section, .page-body');
+    if (!('IntersectionObserver' in window)) {
+      sections.forEach(function(s){ s.classList.add('visible'); });
+      return;
+    }
+    sections.forEach(function(s){ s.classList.add('section-animate'); });
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* ─────────────────────────────────────
+     12. AÇÕES DOS CARDS DA BIBLIOTECA
+  ───────────────────────────────────── */
+  function setupCardActions() {
+    document.addEventListener('click', function(e) {
+      var card = e.target.closest('.al-card');
+      if (!card) return;
+
+      if (e.target.closest('.al-add-btn')) {
+        e.stopPropagation();
+        toast('Adicionado à seleção!', 'success');
+        return;
+      }
+      var acts = card.querySelectorAll('.al-act');
+      var msgs = ['Abrindo visualização...', 'Download iniciado', null, 'Link copiado!'];
+      for (var i = 0; i < acts.length; i++) {
+        if (e.target === acts[i]) {
+          e.stopPropagation();
+          // Botão de favorito (índice 2)
+          if (i === 2) {
+            var isFav = acts[i].classList.toggle('favorited');
+            toast(isFav ? 'Adicionado aos favoritos' : 'Removido dos favoritos', isFav ? 'success' : 'info');
+          } else {
+            toast(msgs[i] || 'OK', 'info');
+          }
+          return;
+        }
+      }
+      // Clique no card → modal
+      openAssetModal(card);
+    });
+  }
+
+  /* ─────────────────────────────────────
+     13. DEBOUNCE NA BUSCA
+  ───────────────────────────────────── */
+  function setupSearchDebounce() {
+    var inp = document.getElementById('alSearchInput');
+    if (!inp) return;
+    var timer;
+    inp.removeAttribute('oninput');
+    inp.addEventListener('input', function() {
+      clearTimeout(timer);
+      timer = setTimeout(function() {
+        if (window.alApplyFilters) alApplyFilters();
+      }, 200);
+    });
+  }
+
+  /* ─────────────────────────────────────
+     INIT
+  ───────────────────────────────────── */
+  onReady(function() {
+    setupScrollTop();
+    setupKeyboard();
+    setupSectionAnimations();
+    setupCardActions();
+    setupSearchDebounce();
+    setTimeout(setupCalendarPopup, 500);
+  });
+
+})();
+
+onReady(function(){ if (document.getElementById('ecList') && typeof ecRender==='function') ecRender(); if (document.getElementById('alGrid') && typeof alApplyFilters==='function') alApplyFilters(); });
+</script>
+</body>
+</html>
